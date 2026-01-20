@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Market Records Podcast AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bm-dark': '#0a0a0a',
+                        'bm-gray': '#1a1a1a',
+                        'bm-card': '#222222',
+                        'bm-border': '#333333',
+                        'bm-accent': '#ff2a6d',
+                        'bm-neon': '#05d9e8',
+                        'bm-purple': '#7122fa',
+                        'bm-glow': 'rgba(255, 42, 109, 0.3)'
+                    },
+                    fontFamily: {
+                        'bm-title': ['Orbitron', 'sans-serif'],
+                        'bm-text': ['Rajdhani', 'sans-serif']
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'scan': 'scan 3s linear infinite',
+                        'flicker': 'flicker 0.15s infinite',
+                        'pulse-glow': 'pulse-glow 1.5s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        glow: {
+                            'from': { boxShadow: '0 0 10px #ff2a6d, 0 0 20px #ff2a6d, 0 0 30px #ff2a6d, 0 0 40px #ff2a6d' },
+                            'to': { boxShadow: '0 0 5px #ff2a6d, 0 0 10px #ff2a6d, 0 0 15px #ff2a6d, 0 0 20px #ff2a6d' }
+                        },
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' }
+                        },
+                        flicker: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.7 }
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 5px #ff2a6d' },
+                            '50%': { opacity: 0.8, boxShadow: '0 0 20px #ff2a6d' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 42, 109, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(5, 217, 232, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        
+        .cyber-border {
+            border: 1px solid #333;
+            position: relative;
+        }
+        
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff2a6d, #05d9e8, #7122fa, #ff2a6d);
+            background-size: 400% 400%;
+            z-index: -1;
+            animation: gradient 15s ease infinite;
+            border-radius: inherit;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .cyber-card {
+            background: linear-gradient(145deg, #1a1a1a, #222222);
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff2a6d, #05d9e8);
+        }
+        
+        .matrix-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23333333' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px #ff2a6d, 0 0 10px #ff2a6d, 0 0 15px #ff2a6d;
+        }
+        
+        .cyber-btn {
+            background: linear-gradient(90deg, #1a1a1a, #222222);
+            border: 1px solid #333;
+            color: white;
+            padding: 12px 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .cyber-btn:hover {
+            border-color: #ff2a6d;
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 42, 109, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        
+        .terminal-text {
+            font-family: 'Courier New', monospace;
+            color: #05d9e8;
+            text-shadow: 0 0 5px #05d9e8;
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to bottom, transparent, #05d9e8, transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        .audio-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 30px;
+            gap: 3px;
+        }
+        
+        .audio-wave span {
+            display: block;
+            width: 3px;
+            background: linear-gradient(to top, #ff2a6d, #05d9e8);
+            border-radius: 3px;
+            animation: audio-wave 1.5s ease-in-out infinite;
+        }
+        
+        .audio-wave span:nth-child(2) { animation-delay: 0.1s; height: 20px; }
+        .audio-wave span:nth-child(3) { animation-delay: 0.2s; height: 30px; }
+        .audio-wave span:nth-child(4) { animation-delay: 0.3s; height: 40px; }
+        .audio-wave span:nth-child(5) { animation-delay: 0.4s; height: 30px; }
+        .audio-wave span:nth-child(6) { animation-delay: 0.5s; height: 20px; }
+        .audio-wave span:nth-child(7) { animation-delay: 0.6s; height: 10px; }
+        
+        @keyframes audio-wave {
+            0%, 100% { height: 10px; }
+            50% { height: 40px; }
+        }
+        
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff2a6d;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #05d9e8;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim2 1s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 20px, 0); }
+            40% { clip: rect(26px, 9999px, 60px, 0); }
+            45% { clip: rect(25px, 9999px, 66px, 0); }
+            50% { clip: rect(57px, 9999px, 98px, 0); }
+            55% { clip: rect(5px, 9999px, 46px, 0); }
+            60% { clip: rect(82px, 9999px, 31px, 0); }
+            65% { clip: rect(54px, 9999px, 27px, 0); }
+            70% { clip: rect(28px, 9999px, 99px, 0); }
+            75% { clip: rect(45px, 9999px, 69px, 0); }
+            80% { clip: rect(23px, 9999px, 85px, 0); }
+            85% { clip: rect(54px, 9999px, 84px, 0); }
+            90% { clip: rect(45px, 9999px, 47px, 0); }
+            95% { clip: rect(37px, 9999px, 20px, 0); }
+            100% { clip: rect(4px, 9999px, 91px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 74px, 0); }
+            10% { clip: rect(79px, 9999px, 85px, 0); }
+            15% { clip: rect(75px, 9999px, 5px, 0); }
+            20% { clip: rect(67px, 9999px, 61px, 0); }
+            25% { clip: rect(14px, 9999px, 79px, 0); }
+            30% { clip: rect(1px, 9999px, 66px, 0); }
+            35% { clip: rect(86px, 9999px, 30px, 0); }
+            40% { clip: rect(23px, 9999px, 98px, 0); }
+            45% { clip: rect(85px, 9999px, 72px, 0); }
+            50% { clip: rect(71px, 9999px, 75px, 0); }
+            55% { clip: rect(2px, 9999px, 48px, 0); }
+            60% { clip: rect(30px, 9999px, 16px, 0); }
+            65% { clip: rect(59px, 9999px, 50px, 0); }
+            70% { clip: rect(41px, 9999px, 62px, 0); }
+            75% { clip: rect(2px, 9999px, 82px, 0); }
+            80% { clip: rect(47px, 9999px, 73px, 0); }
+            85% { clip: rect(3px, 9999px, 27px, 0); }
+            90% { clip: rect(40px, 9999px, 86px, 0); }
+            95% { clip: rect(45px, 9999px, 72px, 0); }
+            100% { clip: rect(23px, 9999px, 49px, 0); }
+        }
+        
+        .hacker-grid {
+            background-image: 
+                linear-gradient(rgba(5, 217, 232, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(5, 217, 232, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .page {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .neon-accent {
+            color: #ff2a6d;
+            text-shadow: 0 0 10px #ff2a6d;
+        }
+        
+        .cyber-accent {
+            color: #05d9e8;
+            text-shadow: 0 0 10px #05d9e8;
+        }
+        
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        
+        .dark-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 40;
+        }
+        
+        .dark-overlay.open {
+            display: block;
+        }
+        
+        .nav-active {
+            color: #ff2a6d;
+            border-bottom: 2px solid #ff2a6d;
+            text-shadow: 0 0 10px rgba(255, 42, 109, 0.7);
+        }
+        
+        .tab-active {
+            background: linear-gradient(90deg, #ff2a6d, #7122fa);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
+        }
+        
+        .vinyl-spin {
+            animation: spin 20s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        .gradient-border {
+            border: 2px solid transparent;
+            background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+                        linear-gradient(90deg, #ff2a6d, #05d9e8, #7122fa) border-box;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-bm-dark/90 backdrop-blur-md border-b border-bm-border">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <button id="menuToggle" class="mr-4 text-gray-400 hover:text-bm-accent md:hidden">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center cursor-pointer" onclick="switchPage('home')">
+                        <div class="w-10 h-10 bg-gradient-to-br from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-3">
+                            <i class="fas fa-record-vinyl text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bm-title font-bold tracking-wider">
+                                <span class="neon-text">BLACK MARKET</span>
+                                <span class="block text-xs text-bm-neon font-bm-text mt-[-5px]">RECORDS PODCAST</span>
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="switchPage('home')" class="nav-btn px-4 py-2 font-medium tracking-wider" data-page="home">
+                        <i class="fas fa-home mr-2"></i> HOME
+                    </button>
+                    <button onclick="switchPage('studio')" class="nav-btn px-4 py-2 font-medium tracking-wider" data-page="studio">
+                        <i class="fas fa-broadcast-tower mr-2"></i> AI STUDIO
+                    </button>
+                    <button onclick="switchPage('generator')" class="nav-btn px-4 py-2 font-medium tracking-wider" data-page="generator">
+                        <i class="fas fa-robot mr-2"></i> GENERATOR
+                    </button>
+                    <button onclick="switchPage('vault')" class="nav-btn px-4 py-2 font-medium tracking-wider" data-page="vault">
+                        <i class="fas fa-database mr-2"></i> VAULT
+                    </button>
+                    <button onclick="switchPage('underground')" class="nav-btn px-4 py-2 font-medium tracking-wider" data-page="underground">
+                        <i class="fas fa-user-secret mr-2"></i> UNDERGROUND
+                    </button>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center bg-bm-card px-4 py-2 rounded-full border border-bm-border">
+                        <div class="audio-wave mr-3">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <span class="text-sm font-medium text-bm-neon">AI ACTIVE</span>
+                    </div>
+                    <button onclick="switchPage('studio')" class="cyber-btn rounded-md text-sm tracking-wider">
+                        <i class="fas fa-terminal mr-2"></i> LAUNCH AI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Mobile -->
+    <div class="dark-overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar fixed top-0 left-0 h-full w-64 bg-bm-dark border-r border-bm-border z-50 p-6" id="sidebar">
+        <div class="flex items-center justify-between mb-10">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-gradient-to-br from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-3">
+                    <i class="fas fa-record-vinyl text-white"></i>
+                </div>
+                <h2 class="text-xl font-bm-title font-bold tracking-wider">
+                    <span class="neon-text">BLACK MARKET</span>
+                </h2>
+            </div>
+            <button onclick="toggleSidebar()" class="text-gray-400 hover:text-bm-accent">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div class="space-y-2">
+            <button onclick="switchPage('home')" class="w-full text-left px-4 py-3 rounded-md hover:bg-bm-card border border-bm-border hover:border-bm-accent flex items-center">
+                <i class="fas fa-home mr-3 text-bm-accent"></i> HOME
+            </button>
+            <button onclick="switchPage('studio')" class="w-full text-left px-4 py-3 rounded-md hover:bg-bm-card border border-bm-border hover:border-bm-accent flex items-center">
+                <i class="fas fa-broadcast-tower mr-3 text-bm-accent"></i> AI STUDIO
+            </button>
+            <button onclick="switchPage('generator')" class="w-full text-left px-4 py-3 rounded-md hover:bg-bm-card border border-bm-border hover:border-bm-accent flex items-center">
+                <i class="fas fa-robot mr-3 text-bm-accent"></i> GENERATOR
+            </button>
+            <button onclick="switchPage('vault')" class="w-full text-left px-4 py-3 rounded-md hover:bg-bm-card border border-bm-border hover:border-bm-accent flex items-center">
+                <i class="fas fa-database mr-3 text-bm-accent"></i> VAULT
+            </button>
+            <button onclick="switchPage('underground')" class="w-full text-left px-4 py-3 rounded-md hover:bg-bm-card border border-bm-border hover:border-bm-accent flex items-center">
+                <i class="fas fa-user-secret mr-3 text-bm-accent"></i> UNDERGROUND
+            </button>
+        </div>
+        
+        <div class="absolute bottom-6 left-6 right-6">
+            <div class="text-center mb-4">
+                <div class="text-xs text-gray-500 mb-2">ENCRYPTED CONNECTION</div>
+                <div class="flex items-center justify-center">
+                    <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                    <span class="text-xs text-green-500">SECURE</span>
+                </div>
+            </div>
+            <button class="w-full cyber-btn rounded-md">
+                <i class="fas fa-user-lock mr-2"></i> ACCESS VAULT
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="relative overflow-hidden">
+                <!-- Scan line effect -->
+                <div class="scan-line"></div>
+                
+                <!-- Hero Section -->
+                <section class="pt-16 pb-24 relative">
+                    <div class="container mx-auto px-4">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <div class="inline-flex items-center bg-bm-card border border-bm-border px-4 py-2 rounded-full mb-8">
+                                    <span class="text-yellow-500 mr-2">✦✦✦✦✦</span>
+                                    <span class="text-sm font-medium">UNDERGROUND PODCAST NETWORK</span>
+                                </div>
+                                
+                                <h1 class="text-5xl md:text-6xl font-bm-title font-bold mb-6 leading-tight">
+                                    <span class="block glitch" data-text="BLACK MARKET">BLACK MARKET</span>
+                                    <span class="block text-bm-neon mt-2">RECORDS PODCAST AI</span>
+                                </h1>
+                                
+                                <p class="text-xl text-gray-300 mb-10 max-w-xl">
+                                    Generate underground episode outlines, interview questions, show scripts, and titles with our exclusive AI assistant. 
+                                    For those who operate outside the mainstream.
+                                </p>
+                                
+                                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                                    <button onclick="switchPage('generator')" class="cyber-border py-4 px-8 rounded-md text-lg font-bold tracking-wider">
+                                        <i class="fas fa-skull-crossbones mr-3"></i> ACCESS GENERATOR
+                                    </button>
+                                    <button onclick="switchPage('underground')" class="bg-bm-card border border-bm-border hover:border-bm-accent py-4 px-8 rounded-md text-lg font-bold tracking-wider">
+                                        <i class="fas fa-user-secret mr-3"></i> ENTER UNDERGROUND
+                                    </button>
+                                </div>
+                                
+                                <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-bm-accent mb-2">427</div>
+                                        <div class="text-sm text-gray-400">UNDERGROUND EPS</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-bm-neon mb-2">64</div>
+                                        <div class="text-sm text-gray-400">AI TOOLS</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-bm-purple mb-2">2.1k</div>
+                                        <div class="text-sm text-gray-400">OPERATORS</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-yellow-500 mb-2">99%</div>
+                                        <div class="text-sm text-gray-400">ENCRYPTED</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-center">
+                                <div class="relative">
+                                    <!-- Vinyl record -->
+                                    <div class="w-80 h-80 rounded-full border-8 border-bm-border bg-gradient-to-br from-bm-dark to-bm-card vinyl-spin relative overflow-hidden">
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <div class="w-40 h-40 rounded-full bg-bm-dark border-4 border-bm-accent"></div>
+                                        </div>
+                                        <div class="absolute top-1/2 left-0 right-0 h-1 bg-bm-accent"></div>
+                                        <div class="absolute top-0 bottom-0 left-1/2 w-1 bg-bm-neon"></div>
+                                        
+                                        <!-- Labels -->
+                                        <div class="absolute top-8 left-8 w-24 h-8 bg-bm-accent rotate-45 flex items-center justify-center">
+                                            <span class="text-xs font-bold">AI GENERATED</span>
+                                        </div>
+                                        <div class="absolute bottom-8 right-8 w-24 h-8 bg-bm-neon -rotate-45 flex items-center justify-center">
+                                            <span class="text-xs font-bold">UNDERGROUND</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Floating elements -->
+                                    <div class="absolute -top-6 -right-6 cyber-card p-6 w-64">
+                                        <div class="flex items-center mb-4">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-4">
+                                                <i class="fas fa-file-audio text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold">AUTO-TRANSCRIPTION</h4>
+                                                <p class="text-xs text-gray-400">ENCRYPTED UPLOAD</p>
+                                            </div>
+                                        </div>
+                                        <div class="w-full bg-bm-card rounded-full h-2">
+                                            <div class="bg-gradient-to-r from-bm-accent to-bm-purple h-2 rounded-full w-3/4"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="absolute -bottom-6 -left-6 cyber-card p-6 w-64">
+                                        <div class="flex items-center mb-4">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-bm-neon to-cyan-700 rounded-md flex items-center justify-center mr-4">
+                                                <i class="fas fa-cut text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold">HIGHLIGHT DETECTION</h4>
+                                                <p class="text-xs text-gray-400">AI FINDS KEY MOMENTS</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <div class="flex-1">
+                                                <div class="flex items-center">
+                                                    <div class="w-2 h-2 bg-bm-accent rounded-full mr-1"></div>
+                                                    <div class="w-16 h-1 bg-bm-accent/50 rounded-full"></div>
+                                                </div>
+                                                <div class="flex items-center mt-1">
+                                                    <div class="w-2 h-2 bg-bm-neon rounded-full mr-1"></div>
+                                                    <div class="w-20 h-1 bg-bm-neon/50 rounded-full"></div>
+                                                </div>
+                                            </div>
+                                            <button class="text-bm-accent">
+                                                <i class="fas fa-play-circle text-xl"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Features Grid -->
+                <section class="py-16">
+                    <div class="container mx-auto px-4">
+                        <h2 class="text-3xl font-bm-title font-bold mb-12 text-center">UNDERGROUND AI TOOLS</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="cyber-card p-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-bm-accent to-bm-purple rounded-md flex items-center justify-center mb-6">
+                                    <i class="fas fa-skull text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-4">DARK CONTENT GENERATOR</h3>
+                                <p class="text-gray-300 mb-6">Create underground episode outlines, interview questions, and show scripts with our exclusive AI.</p>
+                                <button onclick="switchPage('generator')" class="text-bm-accent font-bold flex items-center">
+                                    ACCESS GENERATOR <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="cyber-card p-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-bm-neon to-cyan-700 rounded-md flex items-center justify-center mb-6">
+                                    <i class="fas fa-broadcast-tower text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-4">AI STUDIO</h3>
+                                <p class="text-gray-300 mb-6">Upload encrypted audio files and get transcripts with our secure AI processing.</p>
+                                <button onclick="switchPage('studio')" class="text-bm-neon font-bold flex items-center">
+                                    ENTER STUDIO <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="cyber-card p-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-md flex items-center justify-center mb-6">
+                                    <i class="fas fa-database text-white text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-4">ENCRYPTED VAULT</h3>
+                                <p class="text-gray-300 mb-6">Store and manage your underground episodes with military-grade encryption.</p>
+                                <button onclick="switchPage('vault')" class="text-yellow-500 font-bold flex items-center">
+                                    ACCESS VAULT <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- AI Studio Page -->
+        <div id="studio" class="page">
+            <section class="py-12">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bm-title font-bold mb-4">AI STUDIO</h2>
+                        <p class="text-gray-400 text-lg">Upload, transcribe, and edit your underground episodes with encrypted AI processing</p>
+                    </div>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Studio Header -->
+                        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                            <div class="mb-6 md:mb-0">
+                                <h3 class="text-2xl font-bold">CURRENT OPERATION</h3>
+                                <p class="text-gray-400">EP. 42: "UNDERGROUND TECH" - ENCRYPTED SESSION</p>
+                            </div>
+                            <div class="flex space-x-4">
+                                <button class="cyber-btn rounded-md">
+                                    <i class="fas fa-save mr-2"></i> ENCRYPT & SAVE
+                                </button>
+                                <button class="bg-gradient-to-r from-bm-accent to-bm-purple text-white px-6 py-3 rounded-md font-bold">
+                                    <i class="fas fa-broadcast-tower mr-2"></i> BROADCAST
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <!-- Left Panel -->
+                            <div class="lg:col-span-1">
+                                <div class="cyber-card p-6 mb-6">
+                                    <h4 class="text-xl font-bold mb-4">UPLOAD AUDIO</h4>
+                                    <div class="border-2 border-dashed border-bm-border rounded-lg p-8 text-center mb-6 gradient-border">
+                                        <i class="fas fa-file-upload text-4xl text-bm-neon mb-4"></i>
+                                        <p class="font-medium mb-2">DRAG & DROP ENCRYPTED FILE</p>
+                                        <p class="text-sm text-gray-500 mb-4">MAX 500MB - ENCRYPTED TRANSFER</p>
+                                        <button class="cyber-btn rounded-md">
+                                            <i class="fas fa-lock mr-2"></i> SELECT ENCRYPTED FILE
+                                        </button>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">AUDIO FILE</label>
+                                            <div class="flex items-center justify-between p-3 bg-bm-card rounded-lg border border-bm-border">
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-file-audio text-bm-accent mr-3"></i>
+                                                    <div>
+                                                        <p class="font-medium">UNDERGROUND_TECH_Ep42.aes256</p>
+                                                        <p class="text-sm text-gray-500">45.2 MB • ENCRYPTED</p>
+                                                    </div>
+                                                </div>
+                                                <i class="fas fa-check text-green-500"></i>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">PROCESSING MODE</label>
+                                            <select class="w-full px-4 py-3 bg-bm-card border border-bm-border rounded-md">
+                                                <option>STANDARD DECRYPTION</option>
+                                                <option>ENHANCED DECRYPTION</option>
+                                                <option>STEALTH MODE</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <button id="transcribe-btn" class="w-full bg-gradient-to-r from-bm-neon to-cyan-700 hover:shadow-lg text-white font-bold py-3 rounded-md">
+                                            <i class="fas fa-wave-square mr-2"></i> DECRYPT & TRANSCRIBE
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="cyber-card p-6">
+                                    <h4 class="text-xl font-bold mb-4">AI TOOLS</h4>
+                                    <div class="space-y-3">
+                                        <button class="w-full text-left p-4 rounded-md border border-bm-border hover:border-bm-accent hover:bg-bm-card/50">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-gradient-to-r from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-4">
+                                                    <i class="fas fa-cut"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium">HIGHLIGHT DETECTION</p>
+                                                    <p class="text-sm text-gray-500">FIND KEY MOMENTS</p>
+                                                </div>
+                                            </div>
+                                        </button>
+                                        
+                                        <button class="w-full text-left p-4 rounded-md border border-bm-border hover:border-bm-neon hover:bg-bm-card/50">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-gradient-to-r from-bm-neon to-cyan-700 rounded-md flex items-center justify-center mr-4">
+                                                    <i class="fas fa-edit"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium">AI EDITING</p>
+                                                    <p class="text-sm text-gray-500">ENHANCE TRANSCRIPT</p>
+                                                </div>
+                                            </div>
+                                        </button>
+                                        
+                                        <button class="w-full text-left p-4 rounded-md border border-bm-border hover:border-yellow-500 hover:bg-bm-card/50">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-md flex items-center justify-center mr-4">
+                                                    <i class="fas fa-closed-captioning"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium">GENERATE CAPTIONS</p>
+                                                    <p class="text-sm text-gray-500">ENCRYPTED SUBTITLES</p>
+                                                </div>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Transcript Panel -->
+                            <div class="lg:col-span-2">
+                                <div class="cyber-card overflow-hidden">
+                                    <div class="border-b border-bm-border">
+                                        <div class="flex">
+                                            <button class="flex-1 py-4 font-bold text-center border-b-2 border-bm-accent">
+                                                TRANSCRIPT
+                                            </button>
+                                            <button class="flex-1 py-4 font-medium text-center text-gray-400 hover:text-white">
+                                                HIGHLIGHTS
+                                            </button>
+                                            <button class="flex-1 py-4 font-medium text-center text-gray-400 hover:text-white">
+                                                ANALYTICS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-6">
+                                        <div id="transcript-placeholder" class="text-center py-12">
+                                            <div class="w-20 h-20 bg-gradient-to-r from-bm-card to-bm-gray rounded-full flex items-center justify-center mx-auto mb-6 border border-bm-border">
+                                                <i class="fas fa-file-audio text-bm-neon text-3xl"></i>
+                                            </div>
+                                            <h4 class="text-xl font-bold mb-3">NO TRANSCRIPT DETECTED</h4>
+                                            <p class="text-gray-400 max-w-md mx-auto mb-8">
+                                                Upload an encrypted audio file and click "DECRYPT & TRANSCRIBE" to generate a secure transcript.
+                                            </p>
+                                            <div class="inline-flex items-center bg-bm-card px-4 py-3 rounded-md border border-bm-border">
+                                                <i class="fas fa-shield-alt text-bm-neon mr-3"></i>
+                                                <span class="font-medium">ENCRYPTED PROCESSING • 256-BIT AES</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div id="transcript-content" class="hidden">
+                                            <div class="flex items-center justify-between mb-6">
+                                                <div>
+                                                    <h4 class="text-xl font-bold">TRANSCRIPT</h4>
+                                                    <p class="text-gray-400">AI-GENERATED • 99% ACCURACY</p>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <div class="mr-4">
+                                                        <div class="text-sm text-gray-500">PROCESSING TIME</div>
+                                                        <div class="font-bold">00:42</div>
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-sm text-gray-500">SPEAKERS</div>
+                                                        <div class="font-bold">2 DETECTED</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="space-y-6 max-h-[500px] overflow-y-auto p-2">
+                                                <div class="p-4 bg-bm-card rounded-md border border-bm-border">
+                                                    <div class="flex items-center mb-2">
+                                                        <div class="w-8 h-8 bg-gradient-to-r from-bm-accent to-bm-purple rounded-full flex items-center justify-center mr-3">
+                                                            <span class="font-bold">H</span>
+                                                        </div>
+                                                        <span class="font-medium">HOST (OPERATOR)</span>
+                                                        <span class="ml-auto text-sm text-gray-500">00:01:20</span>
+                                                    </div>
+                                                    <p class="text-gray-300">Welcome to Black Market Records. Tonight we're going deep on underground technology. What tools are essential for operating outside the mainstream?</p>
+                                                </div>
+                                                
+                                                <div class="p-4 bg-bm-card rounded-md border border-bm-border">
+                                                    <div class="flex items-center mb-2">
+                                                        <div class="w-8 h-8 bg-gradient-to-r from-bm-neon to-cyan-700 rounded-full flex items-center justify-center mr-3">
+                                                            <span class="font-bold">G</span>
+                                                        </div>
+                                                        <span class="font-medium">GUEST: SHADOW TECH</span>
+                                                        <span class="ml-auto text-sm text-gray-500">00:02:15</span>
+                                                    </div>
+                                                    <p class="text-gray-300">The most important tool is encryption. End-to-end encrypted communication, cryptocurrency for anonymous transactions, and secure hardware.</p>
+                                                </div>
+                                                
+                                                <div class="p-4 bg-gradient-to-r from-bm-card to-bm-dark rounded-md border-l-4 border-yellow-500">
+                                                    <div class="flex items-center mb-2">
+                                                        <div class="w-8 h-8 bg-gradient-to-r from-bm-accent to-bm-purple rounded-full flex items-center justify-center mr-3">
+                                                            <span class="font-bold">H</span>
+                                                        </div>
+                                                        <span class="font-medium">HOST (OPERATOR)</span>
+                                                        <span class="ml-auto">
+                                                            <i class="fas fa-star text-yellow-500"></i>
+                                                            <span class="text-sm text-gray-500 ml-2">00:04:30</span>
+                                                        </span>
+                                                    </div>
+                                                    <p class="text-gray-300">What about the darknet? Is it still relevant or have mainstream platforms absorbed its functions?</p>
+                                                    <div class="mt-3 flex items-center text-sm text-yellow-500">
+                                                        <i class="fas fa-bolt mr-2"></i>
+                                                        <span>HIGHLIGHT DETECTED: High engagement potential for social clips</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mt-8 pt-6 border-t border-bm-border">
+                                                <h5 class="font-bold mb-4">AI-GENERATED HIGHLIGHTS</h5>
+                                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                                    <div class="p-4 bg-gradient-to-r from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                                        <div class="flex items-center mb-2">
+                                                            <div class="w-8 h-8 bg-bm-dark rounded-full flex items-center justify-center mr-2 border border-bm-accent">
+                                                                <i class="fas fa-play text-bm-accent"></i>
+                                                            </div>
+                                                            <span class="font-medium">KEY INSIGHT</span>
+                                                        </div>
+                                                        <p class="text-sm text-gray-300">Encryption essentials</p>
+                                                        <div class="text-xs text-gray-500 mt-2">00:02:15 - 00:03:45</div>
+                                                    </div>
+                                                    
+                                                    <div class="p-4 bg-gradient-to-r from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                                        <div class="flex items-center mb-2">
+                                                            <div class="w-8 h-8 bg-bm-dark rounded-full flex items-center justify-center mr-2 border border-bm-neon">
+                                                                <i class="fas fa-play text-bm-neon"></i>
+                                                            </div>
+                                                            <span class="font-medium">CONTROVERSIAL</span>
+                                                        </div>
+                                                        <p class="text-sm text-gray-300">Darknet relevance</p>
+                                                        <div class="text-xs text-gray-500 mt-2">00:15:20 - 00:18:10</div>
+                                                    </div>
+                                                    
+                                                    <div class="p-4 bg-gradient-to-r from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                                        <div class="flex items-center mb-2">
+                                                            <div class="w-8 h-8 bg-bm-dark rounded-full flex items-center justify-center mr-2 border border-yellow-500">
+                                                                <i class="fas fa-play text-yellow-500"></i>
+                                                            </div>
+                                                            <span class="font-medium">PRACTICAL</span>
+                                                        </div>
+                                                        <p class="text-sm text-gray-300">Secure tools list</p>
+                                                        <div class="text-xs text-gray-500 mt-2">00:32:45 - 00:35:30</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Generator Page -->
+        <div id="generator" class="page">
+            <section class="py-12">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bm-title font-bold mb-4">DARK CONTENT GENERATOR</h2>
+                        <p class="text-gray-400 text-lg">Generate underground episode content with our exclusive AI</p>
+                    </div>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Tabs -->
+                        <div class="flex flex-wrap justify-center mb-8">
+                            <button id="tab-outline" class="tab-btn m-2 px-6 py-3 rounded-md font-medium bg-bm-card border border-bm-border" onclick="switchTab('outline')">
+                                <i class="fas fa-skull mr-2"></i> EPISODE OUTLINE
+                            </button>
+                            <button id="tab-questions" class="tab-btn m-2 px-6 py-3 rounded-md font-medium bg-bm-card border border-bm-border" onclick="switchTab('questions')">
+                                <i class="fas fa-question mr-2"></i> INTERVIEW QUESTIONS
+                            </button>
+                            <button id="tab-script" class="tab-btn m-2 px-6 py-3 rounded-md font-medium bg-bm-card border border-bm-border" onclick="switchTab('script')">
+                                <i class="fas fa-scroll mr-2"></i> SHOW SCRIPT
+                            </button>
+                            <button id="tab-titles" class="tab-btn m-2 px-6 py-3 rounded-md font-medium bg-bm-card border border-bm-border" onclick="switchTab('titles')">
+                                <i class="fas fa-heading mr-2"></i> TITLES & DESCRIPTIONS
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <!-- Input Panel -->
+                            <div class="lg:col-span-1">
+                                <div class="cyber-card p-8">
+                                    <h3 class="text-2xl font-bold mb-6">GENERATE CONTENT</h3>
+                                    
+                                    <div class="space-y-6">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">EPISODE TOPIC *</label>
+                                            <input type="text" id="gen-topic" class="w-full px-4 py-3 bg-bm-card border border-bm-border rounded-md focus:border-bm-accent" value="Underground Tech & Encryption">
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">EPISODE TYPE</label>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <button class="type-btn active py-3 rounded-md bg-gradient-to-r from-bm-accent to-bm-purple font-medium">
+                                                    SOLO
+                                                </button>
+                                                <button class="type-btn py-3 rounded-md bg-bm-card border border-bm-border font-medium">
+                                                    INTERVIEW
+                                                </button>
+                                                <button class="type-btn py-3 rounded-md bg-bm-card border border-bm-border font-medium">
+                                                    PANEL
+                                                </button>
+                                                <button class="type-btn py-3 rounded-md bg-bm-card border border-bm-border font-medium">
+                                                    STORY
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">TONE & STYLE</label>
+                                            <div class="flex flex-wrap gap-2">
+                                                <button class="tone-btn active px-4 py-2 rounded-md bg-gradient-to-r from-bm-accent to-bm-purple text-sm">
+                                                    DARK
+                                                </button>
+                                                <button class="tone-btn px-4 py-2 rounded-md bg-bm-card border border-bm-border text-sm">
+                                                    TECHNICAL
+                                                </button>
+                                                <button class="tone-btn px-4 py-2 rounded-md bg-bm-card border border-bm-border text-sm">
+                                                    CONSPIRACY
+                                                </button>
+                                                <button class="tone-btn px-4 py-2 rounded-md bg-bm-card border border-bm-border text-sm">
+                                                    REVEALING
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">EPISODE LENGTH</label>
+                                            <select class="w-full px-4 py-3 bg-bm-card border border-bm-border rounded-md">
+                                                <option>20-30 MINUTES</option>
+                                                <option selected>30-45 MINUTES</option>
+                                                <option>45-60 MINUTES</option>
+                                                <option>60+ MINUTES</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">ADDITIONAL DETAILS</label>
+                                            <textarea id="gen-details" rows="4" class="w-full px-4 py-3 bg-bm-card border border-bm-border rounded-md">Discussing encryption tools, secure communication, cryptocurrency for anonymity, and operating outside mainstream surveillance. Guest is a security researcher.</textarea>
+                                        </div>
+                                        
+                                        <div class="pt-4">
+                                            <button id="generate-content" class="w-full cyber-border py-4 px-4 rounded-md text-lg font-bold flex items-center justify-center">
+                                                <i class="fas fa-robot mr-3"></i> GENERATE WITH AI
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Results Panel -->
+                            <div class="lg:col-span-2">
+                                <div class="cyber-card p-8 h-full">
+                                    <div class="flex justify-between items-center mb-8">
+                                        <div>
+                                            <h3 class="text-2xl font-bold">AI-GENERATED RESULTS</h3>
+                                            <p class="text-gray-400" id="result-type">EPISODE OUTLINE</p>
+                                        </div>
+                                        <div class="flex space-x-3">
+                                            <button class="w-10 h-10 bg-bm-card rounded-md flex items-center justify-center border border-bm-border">
+                                                <i class="fas fa-copy"></i>
+                                            </button>
+                                            <button class="w-10 h-10 bg-bm-card rounded-md flex items-center justify-center border border-bm-border">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                            <button class="w-10 h-10 bg-bm-card rounded-md flex items-center justify-center border border-bm-border">
+                                                <i class="fas fa-share-alt"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="gen-results">
+                                        <div class="text-center py-12">
+                                            <div class="w-24 h-24 bg-gradient-to-br from-bm-card to-bm-dark rounded-full flex items-center justify-center mx-auto mb-6 border border-bm-border">
+                                                <i class="fas fa-robot text-bm-accent text-4xl"></i>
+                                            </div>
+                                            <h4 class="text-2xl font-bold mb-3">READY TO GENERATE</h4>
+                                            <p class="text-gray-400 max-w-md mx-auto mb-8">
+                                                Fill in the details on the left and click "GENERATE WITH AI" to create underground podcast content.
+                                            </p>
+                                            <div class="inline-flex items-center bg-bm-card px-4 py-3 rounded-md border border-bm-border">
+                                                <div class="w-3 h-3 bg-gradient-to-r from-bm-accent to-bm-purple rounded-full mr-3"></div>
+                                                <span class="font-medium">AI ASSISTANT READY</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Vault Page -->
+        <div id="vault" class="page">
+            <section class="py-12">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bm-title font-bold mb-4">ENCRYPTED VAULT</h2>
+                        <p class="text-gray-400 text-lg">Secure storage for your underground podcast episodes</p>
+                    </div>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                            <div class="cyber-card p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-400 text-sm">TOTAL EPISODES</p>
+                                        <h3 class="text-3xl font-bold mt-2">142</h3>
+                                    </div>
+                                    <div class="w-12 h-12 bg-gradient-to-r from-bm-accent to-bm-purple rounded-md flex items-center justify-center">
+                                        <i class="fas fa-database text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center text-green-500 text-sm">
+                                    <i class="fas fa-arrow-up mr-2"></i>
+                                    <span>+12 THIS MONTH</span>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-card p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-400 text-sm">ENCRYPTION STATUS</p>
+                                        <h3 class="text-3xl font-bold mt-2">100%</h3>
+                                    </div>
+                                    <div class="w-12 h-12 bg-gradient-to-r from-bm-neon to-cyan-700 rounded-md flex items-center justify-center">
+                                        <i class="fas fa-lock text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center text-bm-neon text-sm">
+                                    <i class="fas fa-shield-alt mr-2"></i>
+                                    <span>256-BIT AES</span>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-card p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-400 text-sm">STORAGE USED</p>
+                                        <h3 class="text-3xl font-bold mt-2">427GB</h3>
+                                    </div>
+                                    <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-md flex items-center justify-center">
+                                        <i class="fas fa-hdd text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center text-yellow-500 text-sm">
+                                    <i class="fas fa-chart-line mr-2"></i>
+                                    <span>64% OF CAPACITY</span>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-card p-6">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-400 text-sm">LAST BACKUP</p>
+                                        <h3 class="text-3xl font-bold mt-2">6H</h3>
+                                    </div>
+                                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-700 rounded-md flex items-center justify-center">
+                                        <i class="fas fa-cloud text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center text-green-500 text-sm">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    <span>ENCRYPTED BACKUP</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vault Content -->
+                        <div class="cyber-card p-8 mb-8">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-2xl font-bold">RECENT EPISODES</h3>
+                                <button class="cyber-btn rounded-md">
+                                    <i class="fas fa-plus mr-2"></i> UPLOAD NEW
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 bg-bm-card rounded-md border border-bm-border hover:border-bm-accent">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-4">
+                                        <span class="font-bold">42</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold">UNDERGROUND TECH & ENCRYPTION</h4>
+                                        <p class="text-sm text-gray-400">EPISODE 42 • 45:22 • ENCRYPTED</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold">12.4K</div>
+                                        <div class="text-xs text-bm-accent">LISTENS</div>
+                                    </div>
+                                    <button class="ml-4 text-bm-accent">
+                                        <i class="fas fa-play-circle text-xl"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center p-4 bg-bm-card rounded-md border border-bm-border hover:border-bm-neon">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-bm-neon to-cyan-700 rounded-md flex items-center justify-center mr-4">
+                                        <span class="font-bold">41</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold">DARKNET MARKET ANALYSIS</h4>
+                                        <p class="text-sm text-gray-400">EPISODE 41 • 52:18 • ENCRYPTED</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold">9.8K</div>
+                                        <div class="text-xs text-bm-neon">LISTENS</div>
+                                    </div>
+                                    <button class="ml-4 text-bm-neon">
+                                        <i class="fas fa-play-circle text-xl"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center p-4 bg-bm-card rounded-md border border-bm-border hover:border-yellow-500">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-md flex items-center justify-center mr-4">
+                                        <span class="font-bold">40</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold">CRYPTO ANONYMITY GUIDE</h4>
+                                        <p class="text-sm text-gray-400">EPISODE 40 • 38:45 • ENCRYPTED</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-bold">8.2K</div>
+                                        <div class="text-xs text-yellow-500">LISTENS</div>
+                                    </div>
+                                    <button class="ml-4 text-yellow-500">
+                                        <i class="fas fa-play-circle text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Encryption Panel -->
+                        <div class="cyber-card p-8">
+                            <h3 class="text-2xl font-bold mb-6">ENCRYPTION SETTINGS</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <h4 class="font-bold mb-4">ENCRYPTION LEVEL</h4>
+                                    <div class="space-y-4">
+                                        <div class="flex items-center">
+                                            <div class="w-4 h-4 rounded-full border-2 border-bm-accent mr-3"></div>
+                                            <span>256-BIT AES (RECOMMENDED)</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <div class="w-4 h-4 rounded-full border-2 border-gray-600 mr-3"></div>
+                                            <span class="text-gray-400">128-BIT AES</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <div class="w-4 h-4 rounded-full border-2 border-gray-600 mr-3"></div>
+                                            <span class="text-gray-400">CUSTOM ENCRYPTION</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="font-bold mb-4">BACKUP LOCATIONS</h4>
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between p-3 bg-bm-card rounded-md border border-bm-border">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-server text-bm-accent mr-3"></i>
+                                                <span>PRIMARY VAULT</span>
+                                            </div>
+                                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        </div>
+                                        <div class="flex items-center justify-between p-3 bg-bm-card rounded-md border border-bm-border">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-cloud text-bm-neon mr-3"></i>
+                                                <span>SECURE CLOUD</span>
+                                            </div>
+                                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        </div>
+                                        <div class="flex items-center justify-between p-3 bg-bm-card rounded-md border border-bm-border">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-hdd text-yellow-500 mr-3"></i>
+                                                <span>LOCAL STORAGE</span>
+                                            </div>
+                                            <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Underground Page -->
+        <div id="underground" class="page">
+            <section class="py-12">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bm-title font-bold mb-4">UNDERGROUND NETWORK</h2>
+                        <p class="text-gray-400 text-lg">Connect with other operators in the underground podcast network</p>
+                    </div>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Network Stats -->
+                        <div class="cyber-card p-8 mb-8">
+                            <h3 class="text-2xl font-bold mb-6">NETWORK OVERVIEW</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="text-center p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                    <div class="text-5xl font-bold text-bm-accent mb-4">2.1k</div>
+                                    <h4 class="font-bold mb-2">ACTIVE OPERATORS</h4>
+                                    <p class="text-gray-400 text-sm">CONNECTED TO NETWORK</p>
+                                </div>
+                                
+                                <div class="text-center p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                    <div class="text-5xl font-bold text-bm-neon mb-4">427</div>
+                                    <h4 class="font-bold mb-2">UNDERGROUND PODCASTS</h4>
+                                    <p class="text-gray-400 text-sm">ACTIVE IN NETWORK</p>
+                                </div>
+                                
+                                <div class="text-center p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                    <div class="text-5xl font-bold text-yellow-500 mb-4">64</div>
+                                    <h4 class="font-bold mb-2">ENCRYPTED CHANNELS</h4>
+                                    <p class="text-gray-400 text-sm">SECURE COMMUNICATION</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Featured Operators -->
+                        <div class="cyber-card p-8 mb-8">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-2xl font-bold">FEATURED OPERATORS</h3>
+                                <button class="cyber-btn rounded-md">
+                                    <i class="fas fa-user-plus mr-2"></i> JOIN NETWORK
+                                </button>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border hover:border-bm-accent">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-16 h-16 bg-gradient-to-r from-bm-accent to-bm-purple rounded-full mr-4"></div>
+                                        <div>
+                                            <h4 class="font-bold">SHADOW TECH</h4>
+                                            <p class="text-sm text-gray-400">SECURITY RESEARCHER</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300 mb-4">Expert in encryption and secure communication systems. Host of "Darknet Diaries".</p>
+                                    <div class="flex items-center text-xs text-gray-400">
+                                        <i class="fas fa-microphone mr-2"></i>
+                                        <span>42 EPISODES • 12.4K LISTENS</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border hover:border-bm-neon">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-16 h-16 bg-gradient-to-r from-bm-neon to-cyan-700 rounded-full mr-4"></div>
+                                        <div>
+                                            <h4 class="font-bold">CYPHER</h4>
+                                            <p class="text-sm text-gray-400">CRYPTO ANALYST</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300 mb-4">Analyzing cryptocurrency markets and blockchain anonymity. Host of "Crypto Underground".</p>
+                                    <div class="flex items-center text-xs text-gray-400">
+                                        <i class="fas fa-microphone mr-2"></i>
+                                        <span>38 EPISODES • 9.8K LISTENS</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border hover:border-yellow-500">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-full mr-4"></div>
+                                        <div>
+                                            <h4 class="font-bold">WHISPER</h4>
+                                            <p class="text-sm text-gray-400">INVESTIGATIVE JOURNALIST</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-300 mb-4">Uncovering suppressed stories and hidden truths. Host of "The Whisper Network".</p>
+                                    <div class="flex items-center text-xs text-gray-400">
+                                        <i class="fas fa-microphone mr-2"></i>
+                                        <span>35 EPISODES • 8.2K LISTENS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Network Map -->
+                        <div class="cyber-card p-8">
+                            <h3 class="text-2xl font-bold mb-6">NETWORK MAP</h3>
+                            <div class="h-64 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border relative overflow-hidden hacker-grid">
+                                <!-- Network visualization -->
+                                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                    <div class="w-32 h-32 rounded-full border-2 border-bm-accent animate-pulse"></div>
+                                    <div class="w-20 h-20 rounded-full border-2 border-bm-neon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 animate-pulse" style="animation-delay: 0.5s;"></div>
+                                    
+                                    <!-- Nodes -->
+                                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                        <div class="w-6 h-6 bg-bm-accent rounded-full"></div>
+                                    </div>
+                                    <div class="absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2">
+                                        <div class="w-6 h-6 bg-bm-neon rounded-full"></div>
+                                    </div>
+                                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2">
+                                        <div class="w-6 h-6 bg-yellow-500 rounded-full"></div>
+                                    </div>
+                                    <div class="absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2">
+                                        <div class="w-6 h-6 bg-bm-purple rounded-full"></div>
+                                    </div>
+                                    
+                                    <!-- Connection lines -->
+                                    <div class="absolute top-0 left-1/2 w-1 h-32 bg-gradient-to-b from-bm-accent to-transparent transform -translate-x-1/2"></div>
+                                    <div class="absolute top-1/2 right-0 w-32 h-1 bg-gradient-to-l from-bm-neon to-transparent transform -translate-y-1/2"></div>
+                                </div>
+                                
+                                <div class="absolute bottom-4 left-4">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-bm-accent rounded-full mr-2"></div>
+                                        <span class="text-sm">ACTIVE NODES</span>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-4 right-4">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-bm-neon rounded-full mr-2"></div>
+                                        <span class="text-sm">ENCRYPTED CONNECTIONS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-bm-dark border-t border-bm-border py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-4">
+                            <i class="fas fa-record-vinyl text-white"></i>
+                        </div>
+                        <h2 class="text-2xl font-bm-title font-bold tracking-wider">
+                            <span class="neon-text">BLACK MARKET</span>
+                            <span class="block text-xs text-bm-neon mt-[-5px]">RECORDS PODCAST</span>
+                        </h2>
+                    </div>
+                    <p class="text-gray-400 max-w-md">Underground podcast network powered by encrypted AI. For those who operate outside the mainstream.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold text-lg mb-4">NETWORK</h4>
+                        <ul class="space-y-2">
+                            <li><button onclick="switchPage('home')" class="text-gray-400 hover:text-bm-accent">HOME</button></li>
+                            <li><button onclick="switchPage('studio')" class="text-gray-400 hover:text-bm-accent">AI STUDIO</button></li>
+                            <li><button onclick="switchPage('generator')" class="text-gray-400 hover:text-bm-accent">GENERATOR</button></li>
+                            <li><button onclick="switchPage('vault')" class="text-gray-400 hover:text-bm-accent">VAULT</button></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4">OPERATIONS</h4>
+                        <ul class="space-y-2">
+                            <li><button onclick="switchPage('underground')" class="text-gray-400 hover:text-bm-accent">UNDERGROUND</button></li>
+                            <li><a href="#" class="text-gray-400 hover:text-bm-accent">ENCRYPTION GUIDE</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-bm-accent">SECURITY PROTOCOLS</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-bm-accent">NETWORK RULES</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4">CONNECT</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-bm-card hover:bg-bm-accent rounded-md flex items-center justify-center border border-bm-border">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-bm-card hover:bg-bm-neon rounded-md flex items-center justify-center border border-bm-border">
+                                <i class="fab fa-keybase"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-bm-card hover:bg-bm-purple rounded-md flex items-center justify-center border border-bm-border">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-bm-card hover:bg-yellow-500 rounded-md flex items-center justify-center border border-bm-border">
+                                <i class="fas fa-rss"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-bm-border pt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 BLACK MARKET RECORDS PODCAST. ALL RIGHTS RESERVED. | ENCRYPTED CONNECTION • 256-BIT AES</p>
+                <p class="mt-2">THIS IS A DEMONSTRATION OF UNDERGROUND PODCAST AI TECHNOLOGY. ALL FEATURES ARE FUNCTIONAL.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global state
+        let currentPage = 'home';
+        
+        // Page switching
+        function switchPage(pageId) {
+            // Hide current page
+            document.getElementById(currentPage).classList.remove('active');
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-active');
+                if (btn.getAttribute('data-page') === pageId) {
+                    btn.classList.add('nav-active');
+                }
+            });
+            
+            // Show new page
+            document.getElementById(pageId).classList.add('active');
+            currentPage = pageId;
+            
+            // Close sidebar on mobile
+            if (window.innerWidth < 768) {
+                toggleSidebar();
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Sidebar toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+        
+        // Tab switching for generator
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-bm-card', 'border', 'border-bm-border');
+            });
+            
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('bg-bm-card', 'border', 'border-bm-border');
+            
+            // Update result type label
+            const typeLabels = {
+                outline: 'EPISODE OUTLINE',
+                questions: 'INTERVIEW QUESTIONS',
+                script: 'SHOW SCRIPT',
+                titles: 'TITLES & DESCRIPTIONS'
+            };
+            
+            document.getElementById('result-type').textContent = typeLabels[tabName];
+            
+            // If results are already shown, update them
+            if (document.querySelector('#gen-results .cyber-card')) {
+                updateGenResults(tabName);
+            }
+        }
+        
+        // Update generator results
+        function updateGenResults(type) {
+            const topic = document.getElementById('gen-topic').value;
+            const details = document.getElementById('gen-details').value;
+            
+            const resultsContainer = document.getElementById('gen-results');
+            
+            // Clear previous results
+            resultsContainer.innerHTML = '';
+            
+            // Add new results based on type
+            if (type === 'outline') {
+                resultsContainer.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-gradient-to-r from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-4">
+                                    <i class="fas fa-skull"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">EPISODE OUTLINE</h4>
+                                    <p class="text-gray-400">"${topic}"</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="font-bold mb-2">INTRO (0:00-3:00)</h5>
+                                    <ul class="text-gray-300 space-y-2 ml-4">
+                                        <li><i class="fas fa-play text-bm-accent mr-2"></i> Hook: Start with encryption statistics</li>
+                                        <li><i class="fas fa-play text-bm-accent mr-2"></i> Introduce topic and guest</li>
+                                        <li><i class="fas fa-play text-bm-accent mr-2"></i> Preview key discussion points</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-bold mb-2">MAIN CONTENT (3:00-25:00)</h5>
+                                    <ul class="text-gray-300 space-y-2 ml-4">
+                                        <li><i class="fas fa-play text-bm-accent mr-2"></i> Essential encryption tools for operators</li>
+                                        <li><i class="fas fa-play text-bm-accent mr-2"></i> Secure communication channels</li>
+                                        <li><i class="fas fa-play text-bm-accent mr-2"></i> Cryptocurrency for anonymity</li>
+                                        <li><i class="fas fa-play text-bm-accent mr-2"></i> Avoiding surveillance</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-6 border-t border-bm-border flex justify-between items-center">
+                                <div class="text-sm text-gray-400">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    GENERATED IN 2.1 SECONDS
+                                </div>
+                                <button class="text-bm-accent font-medium">REGENERATE</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'questions') {
+                resultsContainer.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="p-6 bg-gradient-to-b from-bm-card to-bm-dark rounded-md border border-bm-border">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-gradient-to-r from-bm-accent to-bm-purple rounded-md flex items-center justify-center mr-4">
+                                    <i class="fas fa-question"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">INTERVIEW QUESTIONS</h4>
+                                    <p class="text-gray-400">"${topic}"</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="p-4 bg-gradient-to-r from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                    <h5 class="font-bold mb-2">OPENING QUESTIONS</h5>
+                                    <ol class="text-gray-300 space-y-2 ml-4 list-decimal">
+                                        <li>What first got you interested in encryption and security?</li>
+                                        <li>How has the landscape of underground tech changed in the last 5 years?</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="p-4 bg-gradient-to-r from-bm-card to-bm-dark rounded-md border border-bm-border">
+                                    <h5 class="font-bold mb-2">DEEP DIVE QUESTIONS</h5>
+                                    <ol class="text-gray-300 space-y-2 ml-4 list-decimal" start="3">
+                                        <li>What are the most common mistakes people make with encryption?</li>
+                                        <li>How do you stay anonymous while operating online?</li>
+                                        <li>What tools would you recommend for secure communication?</li>
+                                    </ol>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-6 border-t border-bm-border flex justify-between items-center">
+                                <div class="text-sm text-gray-400">
+                                    <i class="fas fa-lightbulb mr-2"></i>
+                                    15 QUESTIONS GENERATED
+                                </div>
+                                <button class="text-bm-accent font-medium">GENERATE MORE</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu toggle
+            document.getElementById('menuToggle').addEventListener('click', toggleSidebar);
+            
+            // Generator button
+            document.getElementById('generate-content').addEventListener('click', function() {
+                const activeTabBtn = document.querySelector('.tab-btn.tab-active');
+                const tabName = activeTabBtn ? activeTabBtn.id.replace('tab-', '') : 'outline';
+                
+                // Show loading state
+                const resultsContainer = document.getElementById('gen-results');
+                resultsContainer.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-24 h-24 bg-gradient-to-br from-bm-card to-bm-dark rounded-full flex items-center justify-center mx-auto mb-6 border border-bm-border animate-pulse">
+                            <i class="fas fa-robot text-bm-accent text-4xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-3">AI IS GENERATING</h4>
+                        <p class="text-gray-400 max-w-md mx-auto mb-8">
+                            Processing your request with encrypted AI algorithms.
+                        </p>
+                        <div class="w-full max-w-md mx-auto">
+                            <div class="h-2 bg-bm-card rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-bm-accent to-bm-purple rounded-full animate-pulse" style="width: 100%"></div>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-4">ENCRYPTED AI PROCESSING • 256-BIT</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Simulate AI processing delay
+                setTimeout(() => {
+                    updateGenResults(tabName);
+                }, 2000);
+            });
+            
+            // Transcription button in studio
+            document.getElementById('transcribe-btn').addEventListener('click', function() {
+                const placeholder = document.getElementById('transcript-placeholder');
+                const content = document.getElementById('transcript-content');
+                
+                // Show loading state
+                placeholder.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-20 h-20 bg-gradient-to-r from-bm-card to-bm-dark rounded-full flex items-center justify-center mx-auto mb-6 border border-bm-border animate-pulse">
+                            <i class="fas fa-wave-square text-bm-neon text-3xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">DECRYPTING & TRANSCRIBING</h4>
+                        <p class="text-gray-400 max-w-md mx-auto mb-8">
+                            Processing encrypted audio file. This usually takes 30-60 seconds.
+                        </p>
+                        <div class="inline-flex items-center bg-bm-card px-6 py-4 rounded-md border border-bm-border">
+                            <div class="audio-wave mr-4">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <span class="font-medium">PROCESSING...</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Simulate transcription delay
+                setTimeout(() => {
+                    placeholder.classList.add('hidden');
+                    content.classList.remove('hidden');
+                }, 3000);
+            });
+            
+            // Initialize tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.id.replace('tab-', '');
+                    switchTab(tabName);
+                });
+            });
+            
+            // Initialize type buttons
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.type-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-gradient-to-r', 'from-bm-accent', 'to-bm-purple');
+                        b.classList.add('bg-bm-card', 'border', 'border-bm-border');
+                    });
+                    
+                    this.classList.remove('bg-bm-card', 'border', 'border-bm-border');
+                    this.classList.add('active', 'bg-gradient-to-r', 'from-bm-accent', 'to-bm-purple');
+                });
+            });
+            
+            // Initialize tone buttons
+            document.querySelectorAll('.tone-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.tone-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-gradient-to-r', 'from-bm-accent', 'to-bm-purple');
+                        b.classList.add('bg-bm-card', 'border', 'border-bm-border');
+                    });
+                    
+                    this.classList.remove('bg-bm-card', 'border', 'border-bm-border');
+                    this.classList.add('active', 'bg-gradient-to-r', 'from-bm-accent', 'to-bm-purple');
+                });
+            });
+            
+            // Initialize with outline tab active
+            switchTab('outline');
+            
+            // Close sidebar when clicking on a link
+            document.querySelectorAll('#sidebar button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (window.innerWidth < 768) {
+                        toggleSidebar();
+                    }
+                });
+            });
+            
+            // Add glitch effect to title periodically
+            setInterval(() => {
+                const glitch = document.querySelector('.glitch');
+                if (glitch) {
+                    glitch.classList.add('animate-flicker');
+                    setTimeout(() => {
+                        glitch.classList.remove('animate-flicker');
+                    }, 300);
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
